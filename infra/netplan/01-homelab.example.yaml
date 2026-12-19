@@ -1,0 +1,24 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    all-eth:
+      match:
+        name: "en*"
+      dhcp4: true
+      optional: true
+      dhcp4-overrides:
+        route-metric: 100
+  wifis:
+    WIFI_IFACE:
+      dhcp4: true
+      optional: true
+      dhcp4-overrides:
+        route-metric: 600
+      access-points:
+        "HOME_WIFI_NAME":
+          password: "HOME_WIFI_PASSWORD"
+        "DEST_WIFI_NAME_1":
+          password: "DEST_WIFI_PASSWORD_1"
+        "DEST_WIFI_NAME_2":
+          password: "DEST_WIFI_PASSWORD_2"
