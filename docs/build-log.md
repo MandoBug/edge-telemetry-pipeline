@@ -10,3 +10,6 @@
 | Dec 19 | Netplan with ethernet + saved WiFi networks | optional: true, route metrics 100/600 | no boot hang unplugged, ethernet wins when plugged in |
 | Dec 19 | SSH keys only, password login off | named 01-homelab.conf | sshd uses the first value it reads, so it beats the installer's file |
 | Dec 19 | Tailscale on the box, key expiry off | power loss reboot test passed | box boots itself, joins WiFi, reachable with ssh homelab |
+| Dec 20 | Box offline at new location | WiFi adapter wasn't plugged in | Plugged it in, joined the saved network on its own |
+| Dec 20 | Moved scrapbook media off AWS onto the box | S3 bucket was deleted (NoSuchBucket) | Restored 758 files from local copies, served with Caddy + Tailscale Funnel |
+| Dec 20 | Nightly rclone backup to Google Drive (systemd timer) | rclone's shared Google login hit rate_limit_exceeded | Made my own OAuth client and published it, since testing mode tokens expire every 7 days |
